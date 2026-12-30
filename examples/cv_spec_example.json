@@ -1,0 +1,16 @@
+{
+  "slug": "Senior_Platform_Engineer_ExampleCorp",
+  "title": "Senior Platform Engineer | Kubernetes · AWS · Observability · Python",
+  "summary": "Senior engineer with 7+ years building and operating production cloud infrastructure, automation and observability. Hands-on with Python, Linux, Terraform, AWS, Docker and log analytics, plus incident response and runbooks. Fully remote from Spain; no sponsorship needed.",
+  "skills": [
+    "Platform & SRE: infrastructure automation, on-call, monitoring, alerting, incident triage, root cause analysis, runbooks",
+    "Cloud & IaC: AWS (IAM, Lambda, S3, EC2, RDS), Terraform, Docker, Kubernetes (familiar), CI/CD",
+    "Languages: Python (primary), Bash, SQL, Go (working knowledge)"
+  ],
+  "roles": ["Senior Software Engineer - Platform", "Senior Platform Engineer", "Senior Software Engineer"],
+  "details": [
+    "Build and operate production tooling and observability features; automate recurring tasks and improve CI/CD.",
+    "Maintain AWS infrastructure as code with Terraform, build observability dashboards and lead incident response.",
+    "Build and operate production backend services and APIs, applying secure code review and on-call support."
+  ]
+}
