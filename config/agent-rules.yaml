@@ -1,0 +1,51 @@
+# Non-negotiable agent rules (de-identified template)
+
+identity:
+  facts_source: "<PROFILE_NOTE>"
+  memory_file: "<INFO_NEEDED_NOTE>"
+  cv_base: "<CV_BASE_JSON>"
+  cv_output: "<CV_OUTPUT_PDF>"
+
+data_integrity:
+  invent_missing_facts: false
+  on_missing_fact:
+    - ask_user
+    - record_question_and_answer_in_memory
+    - reuse_resolved_answers_before_asking_again
+  never_publish_private_contact_details: true
+
+dedupe:
+  canonical_url:
+    strip_query_params: ["utm_*", "feed", "ref", "trk"]
+    resolve_redirects: true
+  secondary_key: normalize(company) + " + " + normalize(role)
+
+triage_gates:
+  work_from_spain_required: true
+  allowed_modality: ["remote Spain", "remote EMEA/Europe", "remote anywhere incl. Europe", "contractor from Spain"]
+  sponsorship_allowed: false
+  salary_floor_eur_gross: 70000
+  when_salary_missing: "websearch company + role + salary, estimate with source; discard if no reliable signal"
+  do_not_discard_for: ["stack specialization", "years of experience", "career switch"]
+
+submission:
+  order: ["upload CV first", "let ATS autofill", "fill remaining required fields", "re-verify", "submit"]
+  before_submit_check:
+    - all required fields non-empty
+    - CV attached and > 0 bytes
+    - no optional marketing/diversity consents checked
+    - no invented answers
+  blockers:
+    captcha: handoff_to_user
+    video_verification: handoff_to_user
+    email_code: read_latest_code_from_own_gmail_then_submit
+    login_failure: handoff_to_user_and_mark_blocked
+  confirmation_required: true
+  register_after_submit:
+    - confirmation_url
+    - source_tracker_status
+    - canonical_vault_note
+
+budget:
+  max_minutes_per_offer: 5
+  on_stall: "mark Skipped/Blocked with concrete reason and continue"
